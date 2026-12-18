@@ -345,4 +345,40 @@ $('again').addEventListener('click',()=>{
   intro.addEventListener('click',finish);
   setTimeout(finish,(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?200:8400);
 })();
-</script></body></html>
+</script>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  const bgm = document.getElementById('bgm');
+  let pausedByBackground = false;
+
+  function tryPlay(){
+    if (document.hidden || pausedByBackground) return;
+    bgm.play().catch(() => {});
+  }
+
+  tryPlay();
+
+  ['pointerdown', 'keydown'].forEach(ev => {
+    document.addEventListener(ev, () => {
+      if (bgm.paused && !document.hidden) {
+        pausedByBackground = false;
+        tryPlay();
+      }
+    }, { passive: true });
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && !bgm.paused) {
+      pausedByBackground = true;
+      bgm.pause();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    bgm.pause();
+  });
+})();
+</script>
+</body>
+</html>
