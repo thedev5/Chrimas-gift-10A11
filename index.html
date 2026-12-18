@@ -342,9 +342,8 @@ $('again').addEventListener('click',()=>{
     setTimeout(()=>$('giftbox').classList.add('pop'),1100);
     setTimeout(()=>{cancelAnimationFrame(raf);intro.remove()},1700);
   }
-  intro.addEventListener('click',finish);
-  setTimeout(finish,(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?200:8400);
-})();
+
+  setTimeout(finish,(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?200:9000);
 </script>
 <audio id="bgm" src="music.mp3" loop preload="auto"></audio>
 <script>
