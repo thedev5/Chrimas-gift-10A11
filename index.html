@@ -89,12 +89,157 @@ header{text-align:center;padding:24px 14px 0;position:relative;z-index:2} .eyebr
 .sig{display:block}.sl{display:block;font:italic 12px Georgia,serif;color:#98615c}.sg{display:inline-block;position:relative;margin-top:2px;padding:0 8px 6px 2px;font:600 34px/1.15 'Dancing Script','Segoe Script','Snell Roundhand','Apple Chancery','Brush Script MT','Lucida Handwriting',cursive;color:#7a3f4a;transform:rotate(-4deg);transform-origin:left bottom;clip-path:inset(-20% 100% -20% 0)}.sg:after{content:'';position:absolute;left:0;right:0;bottom:2px;height:8px;border-bottom:2px solid #7a3f4a;border-radius:0 0 70% 30%;opacity:.55;transform:rotate(1.5deg)}.sg.show{animation:ink 1.7s ease-out forwards}@keyframes ink{to{clip-path:inset(-20% -10% -20% -5%)}}
 .ex{font:14px/1.65 Georgia,serif;color:#98615c;margin:10px 0 0;padding-top:8px;border-top:1px dotted #e0cdb8;opacity:0;transition:opacity .9s}.ex.show{opacity:1}.ex:empty{display:none}
 .mail.up.reclose{animation:none;opacity:1;transform:none}
-.ch{position:absolute;left:0;right:0;top:100%;margin-top:6px;text-align:center;font:600 11px Arial,sans-serif;color:#fff3de;text-shadow:0 1px 6px #000}</style></head><body>
+.ch{position:absolute;left:0;right:0;top:100%;margin-top:6px;text-align:center;font:600 11px Arial,sans-serif;color:#fff3de;text-shadow:0 1px 6px #000}
+/* ===== Mini game: catch the snowflakes ===== */
+#treeDecor{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 25%,#294c5c,#102c3b 68%,#071923);color:#fff7e9;text-align:center;overflow:hidden;transform-origin:center}
+#treeDecor.show{display:flex;animation:gameIn .45s ease-out}
+@keyframes gameIn{from{opacity:0}to{opacity:1}}
+.td-card{position:relative;width:min(100%,390px);height:min(72vh,560px);min-height:390px;padding:22px 16px 18px;border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(160deg,#ffffff18,#ffffff08);box-shadow:0 18px 55px #0006;backdrop-filter:blur(7px);overflow:hidden}
+.td-card h2{font:normal 27px Georgia,serif;color:#ffedc5;margin:0 0 7px}.td-card p{font:13px/1.55 Arial,sans-serif;color:#e0e9ef;margin:0 0 8px}
+.td-count{font:700 13px Arial,sans-serif;color:#f4d78f;margin:8px 0 4px}
+.td-hint{font:11px Arial,sans-serif;color:#d3dfec;margin-top:4px}
+#snowField{position:absolute;inset:125px 0 0;overflow:hidden;touch-action:manipulation}
+.td-flake{position:absolute;top:-55px;left:var(--x);width:48px;height:48px;border:1px solid #ffffff65;border-radius:50%;background:radial-gradient(circle,#ffffff35,#a9dfff18);color:#fff;font-size:32px;line-height:1;display:grid;place-items:center;text-shadow:0 0 12px #d9f4ff,0 0 24px #83cfff;box-shadow:0 0 18px #bceaff55;cursor:pointer;touch-action:manipulation;animation:flakeRush var(--dur,1.05s) linear forwards}
+@keyframes flakeRush{from{transform:translateY(0) rotate(0) scale(.85);opacity:.2}12%{opacity:1}to{transform:translateY(68vh) rotate(240deg) scale(1.08);opacity:.25}}
+.td-flake:active{transform:scale(1.35)}
+.td-star{position:absolute;z-index:8;left:50%;top:48%;font-size:74px;color:#ffe99b;opacity:0;transform:translate(-50%,-50%) scale(.1);text-shadow:0 0 12px #fff4b8,0 0 34px #ffdb70;pointer-events:none}
+.td-star.show{animation:starWobble 1.5s ease-in-out forwards}
+@keyframes starWobble{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-40deg)}35%{opacity:1;transform:translate(-50%,-50%) scale(1.25) rotate(18deg)}55%{transform:translate(-50%,-50%) scale(1) rotate(-14deg)}70%{transform:translate(-50%,-50%) scale(1.12) rotate(10deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+#treeDecor.firework-mode{animation:zoomAway .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes zoomAway{to{transform:scale(.12);opacity:0;filter:blur(8px)}}
+#fireworks{position:fixed;inset:0;z-index:90;pointer-events:none;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 72%,#193c55 0%,#0a1d35 48%,#030916 100%);opacity:0}
+#fireworks.show{display:block;animation:skyIn .65s ease-out forwards}
+.sky-skip{position:absolute;z-index:5;right:16px;top:calc(env(safe-area-inset-top,0px) + 18px);border:1px solid #fff8;background:#08172bbd;color:#fff7df;border-radius:22px;padding:10px 16px;font:600 12px Arial;letter-spacing:1px;box-shadow:0 0 16px #fff5;cursor:pointer}
+#room.room-zoom-in{animation:roomZoomIn 1.05s cubic-bezier(.18,.72,.25,1) both}
+@keyframes roomZoomIn{from{transform:scale(1.16);filter:blur(3px) brightness(.65)}to{transform:scale(1);filter:blur(0) brightness(1)}}
+
+@keyframes skyIn{to{opacity:1}}
+#fireworks:before{content:'';position:absolute;inset:-18% -25% 38%;background:
+  radial-gradient(ellipse at 18% 62%,#28f0bd55 0%,transparent 42%),
+  radial-gradient(ellipse at 48% 48%,#42d7d855 0%,transparent 45%),
+  radial-gradient(ellipse at 78% 58%,#9877ff55 0%,transparent 42%),
+  linear-gradient(176deg,transparent 25%,#4fffd02c 43%,#8bffdb55 48%,#40b7d533 54%,transparent 72%);
+  filter:blur(20px);transform:rotate(-7deg);animation:auroraWave 5s ease-in-out infinite alternate}
+@keyframes auroraWave{from{transform:translateX(-4%) rotate(-9deg) scaleY(.9);opacity:.65}to{transform:translateX(5%) rotate(7deg) scaleY(1.16);opacity:1}}
+#fireworks:after{content:'✦  ✧  ✦  ✧  ✦  ✧  ✦';position:absolute;inset:8% 0 auto;text-align:center;color:#ffe7a4;font-size:clamp(20px,6vw,42px);letter-spacing:12px;text-shadow:0 0 20px #ffe8a5;animation:skySpark 3s ease-in-out both}
+.fw{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;border-radius:50%;background:#fff;
+box-shadow:0 0 8px 3px var(--c),0 0 20px 7px var(--c);
+filter:drop-shadow(0 0 8px var(--c));animation:burst 2.45s cubic-bezier(.12,.75,.25,1) var(--delay,0s) both}
+.fw:before{content:'';position:absolute;width:104px;height:104px;left:50%;top:50%;transform:translate(-50%,-50%);
+background:repeating-conic-gradient(from 0deg,var(--c) 0deg 1.7deg,transparent 1.7deg 11.25deg);
+-webkit-mask:radial-gradient(circle,transparent 0 12%,#000 17% 58%,transparent 63%);
+mask:radial-gradient(circle,transparent 0 12%,#000 17% 58%,transparent 63%);
+filter:drop-shadow(0 0 4px var(--c))}
+.fw:after{content:'·  ✦  ·  ✧  ·';position:absolute;left:-38px;top:-42px;color:var(--c);font-size:17px;letter-spacing:8px;text-shadow:0 0 9px var(--c)}
+@keyframes burst{0%{opacity:0;transform:scale(.08) rotate(0)}9%{opacity:1}32%{opacity:1;transform:scale(1.05) rotate(18deg)}100%{opacity:0;transform:scale(1.85) rotate(48deg)}}
+.aurora-stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#bdeaff 1px,transparent 1.8px);background-size:53px 57px,89px 83px;background-position:0 0,24px 35px;opacity:.55}
+.sky-moon{position:absolute;right:12%;top:13%;font-size:clamp(30px,8vw,58px);filter:drop-shadow(0 0 18px #fff3bd)}
+.sky-moon{position:absolute;right:12%;top:12%;width:clamp(76px,19vw,126px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fffef0 0%,#fff4c5 48%,#f1d98d 78%,#d7b96d 100%);box-shadow:0 0 18px 7px #fff1b966,0 0 48px 18px #ffe9a455,0 0 100px 35px #fff0b522;display:grid;place-items:center;color:#fff;font-size:22px;animation:moonGlow 3.5s ease-in-out infinite alternate}.sky-moon:before,.sky-moon:after{content:"✧";position:absolute;color:#fff7cf;text-shadow:0 0 12px #fff;animation:moonTwinkle 2s ease-in-out infinite alternate}.sky-moon:before{left:-25%;top:8%;font-size:24px}.sky-moon:after{right:-30%;bottom:2%;font-size:18px}@keyframes moonGlow{to{box-shadow:0 0 26px 11px #fff1b988,0 0 65px 25px #ffe9a477,0 0 120px 45px #fff0b544}}@keyframes moonTwinkle{to{opacity:.35;transform:scale(.65) rotate(35deg)}}50%{transform:translateY(-9px)}100%{left:112%;transform:translateY(3px)}}
+.sky-tree{position:absolute;bottom:5%;font-size:clamp(38px,10vw,72px);filter:drop-shadow(0 0 12px #6bd8a4)}
+.sky-tree.left{left:2%}.sky-tree.right{right:3%}
+.sky-snow{position:absolute;inset:0;color:#fff;font-size:18px;letter-spacing:22px;opacity:.7;text-shadow:0 0 10px #fff}
+.sky-ground{position:absolute;bottom:-8%;left:-10%;width:120%;height:22%;border-radius:50% 50% 0 0;background:linear-gradient(#e9f7ff,#9dbdd1);box-shadow:0 -8px 35px #d8f3ff55}
+@keyframes skySpark{0%{opacity:0;transform:scale(.3)}18%{opacity:1;transform:scale(1.1)}75%{opacity:.9}100%{opacity:0;transform:scale(1.8)}}
+#giftbox{visibility:hidden}#giftbox.pop{visibility:visible}
+@media(max-height:650px){.td-card{height:78vh;min-height:350px;padding:14px}.td-card h2{font-size:23px}#snowField{top:112px}}
+
+/* ===== Responsive layout: iPhone, Android & desktop (visual/layout only) ===== */
+:root{--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+html{min-height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100svh;width:100%;overflow-x:clip;padding-bottom:var(--safe-b)}
+button,input{font:inherit}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#room{width:100vw;height:100vh;height:100dvh;max-width:100%;}
+#intro{height:100vh;height:100dvh;padding-top:var(--safe-t);padding-bottom:var(--safe-b)}
+#entryPanel{width:min(calc(100vw - 32px),320px)!important;max-width:calc(100vw - 32px);max-height:min(72dvh,520px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(13px,2.5vw,18px);border-radius:18px}
+#entryPanel .entry input{width:100%;min-height:44px;font-size:16px}
+#entryPanel .entry button{min-height:44px}
+#reveal{width:min(94vw,760px);max-width:760px;margin-inline:auto;padding-inline:clamp(8px,2vw,18px);padding-bottom:calc(24px + var(--safe-b));}
+.recipient{line-height:1.5;font-size:clamp(10px,1.6vw,12px)}
+.recipientName{font-size:clamp(26px,5vw,42px);line-height:1.2;overflow-wrap:anywhere}
+.boxstage{width:100%;height:clamp(300px,42vw,390px);min-height:280px;padding-top:clamp(42px,7vw,64px);overflow:visible}
+.gift3d{max-width:calc(100vw - 64px)}
+.letter{width:min(100%,600px);max-width:600px;margin-inline:auto;padding:clamp(16px,3vw,26px);overflow-wrap:anywhere}
+.letter h3{font-size:clamp(19px,3vw,24px);line-height:1.35}
+.letter p,.ex{font-size:clamp(14px,2vw,17px);line-height:1.75;overflow-wrap:anywhere}
+.action{min-height:44px;max-width:calc(100% - 20px);white-space:normal;line-height:1.35;padding:12px 18px}
+.mail{max-width:calc(100vw - 48px)}
+.clip3d{max-width:calc(100vw - 48px)}
+#treeDecor{padding:calc(12px + var(--safe-t)) 12px calc(12px + var(--safe-b));}
+.td-card{width:min(100%,440px);height:min(76dvh,600px);min-height:min(390px,70dvh);}
+.sky-skip{top:calc(var(--safe-t) + 14px);right:calc(12px + env(safe-area-inset-right,0px));min-height:42px;padding:10px 16px}
+
+/* Phones */
+@media(max-width:600px){
+  header{padding:calc(18px + var(--safe-t)) 12px 0}
+  .scene{width:100%;height:clamp(360px,62svh,440px)}
+  .tree{width:min(300px,78vw);height:auto;aspect-ratio:300/365;top:28px}
+  .gifts{width:94%;gap:clamp(3px,1.2vw,7px)}
+  .mini{width:clamp(38px,11vw,56px)}
+  .mini:nth-child(3n){width:clamp(38px,10vw,52px)}
+  #entryPanel{left:8px;max-width:calc(100vw - 16px);border-radius:16px}
+  #entryPanel h2{font-size:clamp(16px,4.5vw,19px)}
+  #entryPanel p{font-size:12px;line-height:1.55}
+  #reveal{width:100%;padding-inline:12px}
+  .boxstage{height:clamp(285px,82vw,340px);min-height:285px;padding-top:48px}
+  .gift3d{transform:rotateX(-9deg) rotateY(-27deg) scale(clamp(.76,.88, .9))}
+  .gift3d.open{transform:rotateX(-9deg) rotateY(-27deg) scale(clamp(.76,.88,.9)) translateY(8px)}
+  .letter{width:100%;padding:18px 14px 14px;border-width:6px}
+  .letter h3{padding-right:88px;min-height:42px}
+  .stampbig{width:46px;height:56px;right:10px}
+  .pm{width:78px;height:54px;right:34px}
+  .bq{right:-8px;bottom:-26px;width:78px;height:100px}
+  .sig{padding-right:68px;min-height:52px}
+  .sg{font-size:clamp(27px,8vw,34px)}
+  .clip3d{width:min(168px,48vw);height:auto;aspect-ratio:168/143;margin-left:calc(-1 * min(84px,24vw));left:50%;transform:translateY(40px) scale(.3)}
+  .clip3d.pop{animation:cpop 1.2s cubic-bezier(.3,1.1,.5,1) forwards,cfl 3.6s 1.2s ease-in-out infinite}
+  .td-card{width:min(100%,420px);height:min(78dvh,590px);min-height:350px;padding:clamp(14px,4vw,22px) 14px 16px}
+  .td-card h2{font-size:clamp(22px,6vw,27px)}
+  #snowField{inset:120px 0 0}
+}
+
+/* Very narrow phones */
+@media(max-width:360px){
+  .boxstage{height:280px;min-height:280px}
+  .gift3d{transform:rotateX(-9deg) rotateY(-27deg) scale(.74)}
+  .gift3d.open{transform:rotateX(-9deg) rotateY(-27deg) scale(.74) translateY(8px)}
+  .letter h3{padding-right:76px;font-size:18px}
+  .stampbig{width:40px;height:50px}
+  .pm{width:68px;right:27px}
+  .bq{width:68px;height:90px;right:-5px}
+  .sig{padding-right:58px}
+}
+
+/* Tablet and desktop: use the available width without stretching the artwork */
+@media(min-width:768px){
+  header{padding-top:30px}
+  #reveal{width:min(88vw,820px)}
+  .boxstage{height:390px}
+  .letter{width:min(100%,640px);padding:28px 32px 22px}
+  .letter p,.ex{font-size:17px;line-height:1.8}
+  #entryPanel{width:min(320px,calc(100vw - 40px))!important}
+}
+
+/* Short landscape screens: keep the gift and controls reachable by scrolling */
+@media(max-height:520px) and (orientation:landscape){
+  body{overflow-y:auto}
+  #reveal{padding-top:10px}
+  .boxstage{height:250px;min-height:240px;padding-top:35px}
+  .gift3d{transform:rotateX(-9deg) rotateY(-27deg) scale(.72)}
+  .gift3d.open{transform:rotateX(-9deg) rotateY(-27deg) scale(.72) translateY(8px)}
+  #treeDecor{align-items:flex-start;overflow-y:auto}
+  .td-card{height:calc(100dvh - 24px);min-height:300px}
+  #snowField{inset:112px 0 0}
+}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style></head><body>
 
 <div id="intro" aria-hidden="true"><canvas id="storm"></canvas><div class="introText"><div class="introEyebrow">MERRY CHRISTMAS</div><div class="introTitle">Một món quà nhỏ đang bay tới…</div></div><div class="skip">CHẠM ĐỂ BỎ QUA</div></div>
 
-<canvas id="room"></canvas><button id="giftbox" aria-label="Mở bảng nhập số thứ tự"><i class="gb"></i><span>Chạm vào hộp quà</span></button><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="stamp" viewBox="0 0 56 68"><rect x="1.5" y="1.5" width="53" height="65" fill="#f7e3d3" stroke="#e3bfa8" stroke-width="3" stroke-dasharray="3.2 3"/><rect x="7" y="7" width="42" height="54" fill="#1f5a45"/><path d="M28 14L40 32H33L43 46H13L23 32H16Z" fill="#7fc79a"/><rect x="26" y="46" width="4" height="6" fill="#8a5a36"/><circle cx="28" cy="13" r="2.5" fill="#ffd966"/><text x="28" y="58" font-size="6" text-anchor="middle" fill="#ffe9b8" font-family="Arial">NOEL 2026</text></symbol><symbol id="pmk" viewBox="0 0 90 60"><g fill="none" stroke="#6b3f3a" stroke-width="1.6" opacity=".7"><circle cx="60" cy="30" r="25"/><circle cx="60" cy="30" r="19"/><path d="M0 18q6-5 11 0t11 0t10 0M0 28q6-5 11 0t11 0t10 0M0 38q6-5 11 0t11 0t10 0"/></g><path id="pmp" d="M60 51a21 21 0 1 1 .1 0" fill="none"/><text font-size="5.5" fill="#6b3f3a" opacity=".75" font-family="Arial" letter-spacing="1"><textPath href="#pmp" startOffset="2">MERRY CHRISTMAS ✦ 2026</textPath></text><text x="60" y="33" font-size="8" text-anchor="middle" fill="#6b3f3a" opacity=".8" font-family="Arial" font-weight="700">25 DEC</text></symbol><radialGradient id="pet" cx=".5" cy=".6" r=".6"><stop stop-color="#cfe0fa"/><stop offset="1" stop-color="#7ea5e2"/></radialGradient><linearGradient id="silverTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset=".3" stop-color="#e8c36a"/><stop offset=".62" stop-color="#b57d2a"/><stop offset=".82" stop-color="#f3d584"/><stop offset="1" stop-color="#7a4f16"/></linearGradient><linearGradient id="silverEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a4f16"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#c0902f"/><stop offset="1" stop-color="#7a4f16"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e6dcc7"/></linearGradient><linearGradient id="lf" x1="0" x2="1"><stop stop-color="#9db89a"/><stop offset="1" stop-color="#5f806a"/></linearGradient><radialGradient id="pr" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eadfcb"/><stop offset="1" stop-color="#b5a58b"/></radialGradient><pattern id="lc" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fffdf8"/><circle cx="2.5" cy="2.5" r="1.1" fill="#e3ddd0"/></pattern></defs></svg><header><div class="eyebrow">A LITTLE CHRISTMAS SURPRISE</div><h1>A Gift Just For You</h1><p>Made with love by your classmates ♡</p></header>
+<section id="treeDecor" aria-label="Mini game bắt bông tuyết"><div class="td-card"><h2>Catch the Snowflakes</h2><p>Chạm thật nhanh vào những bông tuyết đang rơi nhé!</p><div class="td-count" id="tdCount">Đã bắt: 0 / 5</div><div class="td-hint" id="tdMessage">Sẵn sàng chưa? Bắt những bông tuyết nhé ✦</div><div id="snowField" aria-label="Khu vực bắt bông tuyết"></div><div class="td-star" id="tdStar">★</div></div></section><div id="fireworks" aria-hidden="true"></div><canvas id="room"></canvas><button id="giftbox" aria-label="Mở bảng nhập số thứ tự"><i class="gb"></i><span>Chạm vào hộp quà</span></button><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="stamp" viewBox="0 0 56 68"><rect x="1.5" y="1.5" width="53" height="65" fill="#f7e3d3" stroke="#e3bfa8" stroke-width="3" stroke-dasharray="3.2 3"/><rect x="7" y="7" width="42" height="54" fill="#1f5a45"/><path d="M28 14L40 32H33L43 46H13L23 32H16Z" fill="#7fc79a"/><rect x="26" y="46" width="4" height="6" fill="#8a5a36"/><circle cx="28" cy="13" r="2.5" fill="#ffd966"/><text x="28" y="58" font-size="6" text-anchor="middle" fill="#ffe9b8" font-family="Arial">NOEL 2026</text></symbol><symbol id="pmk" viewBox="0 0 90 60"><g fill="none" stroke="#6b3f3a" stroke-width="1.6" opacity=".7"><circle cx="60" cy="30" r="25"/><circle cx="60" cy="30" r="19"/><path d="M0 18q6-5 11 0t11 0t10 0M0 28q6-5 11 0t11 0t10 0M0 38q6-5 11 0t11 0t10 0"/></g><path id="pmp" d="M60 51a21 21 0 1 1 .1 0" fill="none"/><text font-size="5.5" fill="#6b3f3a" opacity=".75" font-family="Arial" letter-spacing="1"><textPath href="#pmp" startOffset="2">MERRY CHRISTMAS ✦ 2026</textPath></text><text x="60" y="33" font-size="8" text-anchor="middle" fill="#6b3f3a" opacity=".8" font-family="Arial" font-weight="700">25 DEC</text></symbol><radialGradient id="pet" cx=".5" cy=".6" r=".6"><stop stop-color="#cfe0fa"/><stop offset="1" stop-color="#7ea5e2"/></radialGradient><linearGradient id="silverTop" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b8"/><stop offset=".3" stop-color="#e8c36a"/><stop offset=".62" stop-color="#b57d2a"/><stop offset=".82" stop-color="#f3d584"/><stop offset="1" stop-color="#7a4f16"/></linearGradient><linearGradient id="silverEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a4f16"/><stop offset=".35" stop-color="#ffe9a8"/><stop offset=".7" stop-color="#c0902f"/><stop offset="1" stop-color="#7a4f16"/></linearGradient><linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf7"/><stop offset="1" stop-color="#e6dcc7"/></linearGradient><linearGradient id="lf" x1="0" x2="1"><stop stop-color="#9db89a"/><stop offset="1" stop-color="#5f806a"/></linearGradient><radialGradient id="pr" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".6" stop-color="#eadfcb"/><stop offset="1" stop-color="#b5a58b"/></radialGradient><pattern id="lc" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fffdf8"/><circle cx="2.5" cy="2.5" r="1.1" fill="#e3ddd0"/></pattern></defs></svg><header><div class="eyebrow">A LITTLE CHRISTMAS SURPRISE</div><h1>A Gift Just For You</h1><p>Made with love by your classmates ♡</p></header>
 <section class="panel" id="entryPanel"><button id="closePanel" aria-label="Đóng" style="position:absolute;top:4px;right:10px;border:0;background:none;font-size:24px;color:#8b786c;cursor:pointer">×</button><h2>Find your little gift</h2><p>Nhập số thứ tự của bạn trong danh sách lớp<br>để mở món quà được chuẩn bị riêng nhé.</p><div class="entry"><input id="stt" inputmode="numeric" pattern="[0-9]*" maxlength="2" placeholder="STT của bạn" aria-label="Số thứ tự lớp"><button id="unlock">Mở quà</button></div><div class="error" id="error"></div><div class="small">Each gift is made especially for you · Merry Christmas</div></section>
+
 <section id="reveal"><div class="recipient">YOUR CHRISTMAS GIFT</div><h2 class="recipientName" id="name"></h2><div class="boxstage" id="boxstage"><div class="gift3d" id="gift"><div class="giftbody"><div class="front"></div><div class="side"></div><div class="ribbonV"></div></div><div class="lid"><div class="bow"></div><div class="pearl"></div></div></div><div class="mail" id="mail"><div class="env e1"></div><div class="env e2"></div><div class="env e3"><div class="flap"></div><div class="pocket"></div><svg class="st" viewBox="0 0 56 68"><use href="#stamp"/></svg><svg class="pk" viewBox="0 0 90 60"><use href="#pmk"/></svg><div class="addr"><span id="addrTo">Gửi</span> <b id="envName"></b> ♡</div></div><div class="hint" id="hintTxt">↑ Vuốt lên để mở thư</div></div><div class="clip3d" id="clip3d"><div class="m3d" id="m3d"></div><div class="ch" id="chTxt">Kéo để xoay chiếc kẹp ↻</div></div></div><button class="action" id="openGift">Mở chiếc hộp của bạn ♡</button><article class="letter" id="letter"><svg class="snow" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="arm" d="M0 0V-16M0 -9L-5 -14M0 -9L5 -14"/></defs><g stroke="#8fb4e3" stroke-width="2" stroke-linecap="round" fill="none"><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g><circle r="2.6" fill="#fff" stroke="#8fb4e3"/></svg><svg class="stampbig" viewBox="0 0 56 68"><use href="#stamp"/></svg><svg class="pm" viewBox="0 0 90 60"><use href="#pmk"/></svg><h3 id="letterTitle"></h3><p id="wish"></p><div class="ex" id="wishEx"></div><div class="sig" id="sig"><span class="sl">Thân thương,</span><span class="sg">10A11 ♡</span>Thân thương, các bạn cùng lớp ♡</div><svg class="bq" id="bq" viewBox="0 0 120 150" role="img" aria-label="Bó hoa" style="--p1:#ec6f95;--p2:#b83a64"><defs><linearGradient id="pp" x1="0" x2="1"><stop offset="0" stop-color="#f3bccb"/><stop offset="1" stop-color="#c46a86"/></linearGradient><g id="pt"><ellipse cy="-11" rx="5.2" ry="14" style="fill:var(--p1)"/><ellipse cy="-11" rx="1.4" ry="9" fill="#fff" opacity=".35"/></g><g id="ly"><use href="#pt"/><use href="#pt" transform="rotate(60)"/><use href="#pt" transform="rotate(120)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(240)"/><use href="#pt" transform="rotate(300)"/><circle r="3" style="fill:var(--p2)"/><path d="M0 0L-3 -8M0 0L1 -9M0 0L4 -7" stroke="#f6e08a" stroke-width=".9"/><circle cx="-3" cy="-8" r="1" fill="#c0392b"/><circle cx="1" cy="-9" r="1" fill="#c0392b"/><circle cx="4" cy="-7" r="1" fill="#c0392b"/></g></defs><ellipse cx="22" cy="46" rx="6" ry="16" fill="#4f8a5a" transform="rotate(-45 22 46)"/><ellipse cx="98" cy="46" rx="6" ry="16" fill="#3f7a4e" transform="rotate(45 98 46)"/><ellipse cx="60" cy="18" rx="5" ry="13" fill="#5a9a64"/><path d="M16 62L104 62L66 144L54 144Z" fill="url(#pp)"/><path d="M60 66L104 62L66 144Z" fill="#fff" opacity=".16"/><path d="M60 116L46 108V124ZM60 116L74 108V124Z" fill="#fff0f3"/><circle cx="60" cy="116" r="4" fill="#f7c6d3"/><path d="M58 120L52 134M62 120L68 134" stroke="#fff0f3" stroke-width="3" stroke-linecap="round"/><use href="#ly" transform="translate(36,52) scale(.82)"/><use href="#ly" transform="translate(84,52) scale(.82)"/><use href="#ly" transform="translate(60,38)"/><use href="#ly" transform="translate(60,64) scale(.55)"/></svg></article><button class="action" id="again" style="display:none">Đóng quà</button></section>
 <div class="footer">Merry Christmas · With love from your classmates ♡</div>
 <script>
@@ -385,7 +530,7 @@ header{text-align:center;padding:24px 14px 0;position:relative;z-index:2} .eyebr
   function finish(){
     if(finished)return;finished=true;
     intro.classList.add('gone');document.documentElement.style.overflow='';
-    setTimeout(()=>{const giftbox=document.getElementById('giftbox');if(giftbox)giftbox.classList.add('pop')},1100);
+    setTimeout(()=>{const gb=document.getElementById('giftbox');gb.style.visibility='visible';gb.classList.add('pop')},850);
     setTimeout(()=>{cancelAnimationFrame(raf);intro.remove()},1700);
   }
   intro.addEventListener('pointerdown',finish);
@@ -410,11 +555,74 @@ const extras={
 };
 const wishText=n=>extras[n]&&extras[n].only?extras[n].t:wishes[n];
 const UI=en=>en?{to:'To',hint:'↑ Swipe up to open the letter',open:'Open your box ♡',close:'Close the gift',drag:'Drag to rotate the clip ↻',hi:'With love,'}:{to:'Gửi',hint:'↑ Vuốt lên để mở thư',open:'Mở chiếc hộp của bạn ♡',close:'Đóng quà',drag:'Kéo để xoay chiếc kẹp ↻',hi:'Thân thương,'};
-const $=id=>document.getElementById(id);let current=null,closing=false;
+const $=id=>document.getElementById(id);let current=null,closing=false,miniGameCompleted=false;
 
-function unlock(){const raw=$('stt').value.trim();if(raw===''){$('error').textContent='uiii, không mún quà ha???';return}const n=Number(raw);if(!Number.isInteger(n)||n<1||n>46){$('error').textContent='STT chỉ từ 1 đến 46 thôi nha ♡';return}if(!people[n]){$('error').textContent='Đực rựa cũng muốn đòi quà??';return}current=n;$('error').textContent='';$('entryPanel').style.display='none';$('giftbox').style.visibility='hidden';document.body.classList.add('rv');$('reveal').style.display='block';const displayName=(n===44||n===45)?'Vy':people[n];$('name').textContent=displayName;const E=extras[n],U=UI(E&&E.only);$('letterTitle').textContent=U.to+' '+displayName+' ♡';$('sig').innerHTML='<span class="sl">'+U.hi+'</span><span class="sg">10A11 ♡</span>';$('addrTo').textContent=U.to;$('hintTxt').textContent=U.hint;$('openGift').textContent=U.open;$('again').textContent=U.close;$('chTxt').textContent=U.drag;$('wish').textContent=wishText(n);$('wishEx').textContent='';$('wishEx').classList.remove('show');const pal=[['#ec6f95','#b83a64'],['#f4a6bd','#cf5f84'],['#f7b08c','#d9703f'],['#c9a4e8','#8c5cb8']][n%4];$('bq').style.setProperty('--p1',pal[0]);$('bq').style.setProperty('--p2',pal[1]);$('gift').classList.remove('open','closing');$('letter').style.display='none';$('mail').classList.remove('up','opened');$('letter').classList.remove('in');$('clip3d').classList.remove('pop');$('envName').textContent=displayName;$('openGift').style.display='inline-block';$('again').style.display='none';window.scrollTo({top:document.querySelector('#reveal').offsetTop-10,behavior:'smooth'})}
+function unlock(){const raw=$('stt').value.trim();if(raw===''){$('error').textContent='uiii, không mún quà ha???';return}const n=Number(raw);if(!Number.isInteger(n)||n<1||n>46){$('error').textContent='STT chỉ từ 1 đến 46 thôi nha ♡';return}if(!people[n]){$('error').textContent='Đực rựa cũng muốn đòi quà??';return}current=n;$('error').textContent='';$('entryPanel').style.display='none';$('giftbox').style.visibility='hidden';$('giftbox').classList.remove('pop','open');if(miniGameCompleted){revealGift()}else{startTreeDecor()}}
+function revealGift(){
+const n=current;
+$('entryPanel').style.display='none';$('giftbox').style.visibility='hidden';document.body.classList.add('rv');$('reveal').style.display='block';const displayName=(n===44||n===45)?'Vy':people[n];$('name').textContent=displayName;const E=extras[n],U=UI(E&&E.only);$('letterTitle').textContent=U.to+' '+displayName+' ♡';$('sig').innerHTML='<span class="sl">'+U.hi+'</span><span class="sg">10A11 ♡</span>';$('addrTo').textContent=U.to;$('hintTxt').textContent=U.hint;$('openGift').textContent=U.open;$('again').textContent=U.close;$('chTxt').textContent=U.drag;$('wish').textContent=wishText(n);$('wishEx').textContent='';$('wishEx').classList.remove('show');const pal=[['#ec6f95','#b83a64'],['#f4a6bd','#cf5f84'],['#f7b08c','#d9703f'],['#c9a4e8','#8c5cb8']][n%4];$('bq').style.setProperty('--p1',pal[0]);$('bq').style.setProperty('--p2',pal[1]);$('gift').classList.remove('open','closing');$('letter').style.display='none';$('mail').classList.remove('up','opened');$('letter').classList.remove('in');$('clip3d').classList.remove('pop');$('envName').textContent=displayName;$('openGift').style.display='inline-block';$('again').style.display='none';window.scrollTo({top:document.querySelector('#reveal').offsetTop-10,behavior:'auto'})
+}
+function startTreeDecor(){
+  const panel=$('treeDecor'),field=$('snowField'),star=$('tdStar'),sky=$('fireworks');
+  let count=0,spawnTimer=null,finished=false,active=true;
+  field.innerHTML='';star.classList.remove('show');panel.classList.remove('firework-mode');sky.classList.remove('show');sky.innerHTML='';
+  $('tdCount').textContent='Đã bắt: 0 / 5';$('tdMessage').textContent='Chạm thật nhanh vào những bông tuyết nhé!';
+  panel.classList.add('show');document.documentElement.style.overflow='hidden';
+  function spawn(){
+    if(!active||finished)return;
+    const f=document.createElement('button');f.type='button';f.className='td-flake';f.textContent=['❄','✻','❅','❆'][Math.floor(Math.random()*4)];
+    f.style.setProperty('--x',Math.round(4+Math.random()*84)+'%');
+    f.style.setProperty('--dur',(1.25+Math.random()*.30)+'s');
+    f.setAttribute('aria-label','Bắt bông tuyết');
+    let caught=false;
+    f.addEventListener('click',()=>{
+      if(caught||finished)return;caught=true;count++;f.remove();
+      $('tdCount').textContent='Đã bắt: '+count+' / 5';
+      $('tdMessage').textContent=count<5?'Nhanh tay! Bắt thêm '+(5-count)+' bông nữa!':'Tuyệt vời! Ngôi sao Giáng Sinh xuất hiện…';
+      if(count>=5)complete();
+    },{once:true});
+    field.appendChild(f);setTimeout(()=>f.remove(),1750);
+  }
+  function complete(){
+    if(finished)return;finished=true;active=false;clearInterval(spawnTimer);field.innerHTML='';
+    star.classList.add('show');
+    setTimeout(()=>{
+      panel.classList.add('firework-mode');
+      setTimeout(()=>{
+        sky.innerHTML='<div class="aurora-stars"></div><div class="sky-moon" aria-hidden="true"><span>✦</span></div><div class="sky-tree left">🎄</div><div class="sky-tree right">🎄</div><div class="sky-snow">❄　✧　❄　✦　❄　✧　❄</div><div class="sky-ground"></div><button class="sky-skip" type="button">BỎ QUA ✦</button>';
+        const colors=['#ffe79a','#ff668f','#9fe7ff','#c8a7ff','#ffffff','#a9f0c1','#ffb45e','#ff7de2','#ff3f6c','#54ffd2','#78a7ff','#fff06a'];
+        for(let i=0;i<32;i++){
+          const b=document.createElement('i');b.className='fw';
+          b.style.setProperty('--x',(5+Math.random()*90)+'%');
+          b.style.setProperty('--y',(10+Math.random()*58)+'%');
+          b.style.setProperty('--c',colors[i%colors.length]);
+          b.style.setProperty('--delay',(Math.random()*.95)+'s');
+          b.style.transform='scale('+(0.75+Math.random()*.8)+')';
+          sky.appendChild(b);
+        }
+        sky.classList.add('show');
+        let skyClosed=false;
+        const finishSky=()=>{
+          if(skyClosed)return;skyClosed=true;miniGameCompleted=true;
+          sky.style.transition='opacity .45s ease';sky.style.opacity='0';
+          setTimeout(()=>{
+            sky.classList.remove('show');sky.style.display='none';sky.style.opacity='';
+            panel.classList.remove('show','firework-mode');panel.style.display='none';
+            document.documentElement.style.overflow='';
+            /* Giữ nguyên cảnh căn phòng phía sau và chuyển thẳng tới quà của người vừa nhập STT. */
+            const room=$('room');room.classList.remove('room-zoom-in');void room.offsetWidth;room.classList.add('room-zoom-in');
+            revealGift();
+          },480);
+        };
+        sky.querySelector('.sky-skip').addEventListener('click',finishSky,{once:true});
+        setTimeout(finishSky,6500);
+      },850);
+    },1500);
+  }
+  spawn();spawnTimer=setInterval(spawn,680);
+}
 $('stt').addEventListener('input',()=>{$('stt').value=$('stt').value.replace(/\D/g,'').slice(0,2)});$('unlock').addEventListener('click',unlock);$('stt').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-$('openGift').addEventListener('click',()=>{$('gift').classList.add('open');$('openGift').style.display='none';setTimeout(()=>$('clip3d').classList.add('pop'),350);setTimeout(()=>$('mail').classList.add('up'),900);$('again').style.display='inline-block'});
+$('openGift').addEventListener('click',()=>{if(window.refreshClipFlowers)window.refreshClipFlowers();$('gift').classList.add('open');$('openGift').style.display='none';setTimeout(()=>$('clip3d').classList.add('pop'),350);setTimeout(()=>$('mail').classList.add('up'),900);$('again').style.display='inline-block'});
 
 /* Đóng quà: nắp rơi xuống mép hộp -> hộp nảy nhẹ -> quay về trang nhập STT */
 const settleScroll=()=>new Promise(res=>{const t0=performance.now();let last=-1,n=0;(function chk(){const y=scrollY;n=(y===last)?n+1:0;last=y;if(n>=3||performance.now()-t0>1200)res();else requestAnimationFrame(chk)})()});
@@ -456,7 +664,7 @@ $('again').addEventListener('click',async()=>{
   g.classList.add('closing');g.classList.remove('open');
   setTimeout(()=>stage.classList.add('thud'),560);
   setTimeout(()=>{
-    $('reveal').style.display='none';$('giftbox').style.visibility='';document.body.classList.remove('rv');$('entryPanel').style.display='block';$('stt').value='';
+    $('reveal').style.display='none';$('giftbox').style.visibility='';$('giftbox').classList.remove('open');current=null;document.body.classList.remove('rv');$('entryPanel').style.display='block';$('stt').value='';
     g.classList.remove('closing');stage.classList.remove('thud');closing=false;
     window.scrollTo({top:0,behavior:'smooth'});
   },1300);
@@ -490,7 +698,19 @@ $('again').addEventListener('click',async()=>{
     // Quả châu treo nhỏ ở hai góc tường.
     R(8,10,1,4,'#c6a45d');R(6,14,5,5,'#b83e43');R(7,15,3,3,'#e46b62');R(8,14,1,1,'#ffe6a0');
     R(19,10,1,3,'#c6a45d');R(17,13,5,5,'#d6b65f');R(18,14,3,3,'#f4d98c');
-    R(29,11,32,48,'#6b4a2e');R(31,13,28,44,'#0e1a3d');R(50,17,5,5,'#fffbe0');
+    R(29,11,32,48,'#6b4a2e');R(31,13,28,44,'#0e1a3d');
+    // Pháo hoa pixel-art liên tục nở rộ bên ngoài khung cửa sổ.
+    const burst=(cx,cy,phase,palette)=>{
+      const k=(Math.floor(t*2.8)+phase)%4,rad=2+(k===0?1:k===1?2:k===2?3:2);
+      const pts=[[0,-rad],[rad,0],[0,rad],[-rad,0],[1,-rad+1],[rad-1,-1],[1,rad-1],[-rad+1,1],
+        [-1,-rad+1],[rad-1,1],[-1,rad-1],[-rad+1,-1]];
+      pts.forEach((q,i)=>{const x=cx+q[0],y=cy+q[1];if(x>=32&&x<=57&&y>=14&&y<=49)R(x,y,1,1,palette[(i+phase+k)%palette.length])});
+      R(cx,cy,1,1,palette[(phase+k)%palette.length]);
+      if(k>1){R(cx-1,cy-1,1,1,'#fff4c2');R(cx+1,cy+1,1,1,'#fff4c2')}
+    };
+    const fp=['#ffe16b','#ff668f','#72eaff','#b58cff','#fff4c2','#62f0b1'];
+    burst(37,23,0,fp);burst(53,28,2,fp);burst(38,42,1,fp);burst(53,43,3,fp);
+    R(50,17,5,5,'#fffbe0');
     [[34,18],[40,26],[36,38],[55,30],[47,42],[33,45]].forEach(([a,b],i)=>{if((Math.floor(t*2)+i)%4)R(a,b,1,1,'#fff')});
     R(31,50,28,7,'#dbe7f5');R(44,13,2,44,'#6b4a2e');R(31,33,28,2,'#6b4a2e');R(25,11,5,46,'#8c2326');R(60,11,5,46,'#8c2326');
     R(70,18,10,10,'#1f5a35');R(72,20,6,6,'#3a2418');R(73,27,4,3,'#c8323a');
@@ -526,11 +746,11 @@ $('again').addEventListener('click',async()=>{
 /* ===== Hộp quà từ lò sưởi + bảng nhập STT ===== */
 (function(){
   const gb=$('giftbox');
-  function place(){const sc=Math.max(innerWidth/90,innerHeight/160),ox=(90*sc-innerWidth)/2,oy=(160*sc-innerHeight)/2,cx=75*sc-ox,cy=127*sc-oy,pn=$('entryPanel'),pw=Math.min(innerWidth-16,264),pl=Math.max(8,Math.min(innerWidth-pw-8,cx-pw/2));
+  function place(){const sc=Math.max(innerWidth/90,innerHeight/160),ox=(90*sc-innerWidth)/2,oy=(160*sc-innerHeight)/2,cx=75*sc-ox,cy=127*sc-oy,pn=$('entryPanel'),pw=Math.min(innerWidth-32,320),pl=Math.max(8,Math.min(innerWidth-pw-8,cx-pw/2));
     gb.style.left=cx+'px';gb.style.top=cy+'px';gb.style.setProperty('--gs',(8*sc)+'px');
     pn.style.width=pw+'px';pn.style.left=pl+'px';pn.style.right='auto';pn.style.bottom=(innerHeight-(cy-7*sc)+16)+'px';pn.style.setProperty('--ax',Math.max(22,Math.min(pw-22,cx-pl))+'px')}
   place();addEventListener('resize',place);
-  gb.addEventListener('click',()=>{$('entryPanel').style.display='block';gb.classList.add('open')});
+  gb.addEventListener('click',()=>{if(current!==null){revealGift();return}$('entryPanel').style.display='block';gb.classList.add('open')});
   $('closePanel').addEventListener('click',()=>{$('entryPanel').style.display='none';gb.classList.remove('open')});
 })();
 
@@ -538,8 +758,8 @@ $('again').addEventListener('click',async()=>{
 (function(){
   const box=$('clip3d'),m=$('m3d');
   const L=(z,h)=>'<div class="cl" style="--z:'+z+'px"><svg viewBox="0 0 200 170">'+h+'</svg></div>';
-  const fl=(cx,cy,s,r)=>{let p='';for(let i=0;i<5;i++)p+='<ellipse cy="-15" rx="10.5" ry="15" transform="rotate('+i*72+')" fill="url(#pet)" stroke="#d6e4fb" stroke-width="1.6" stroke-dasharray=".8 1.4" stroke-linecap="round"/><ellipse cy="-17" rx="3" ry="8" transform="rotate('+i*72+')" fill="#e8f0fd" opacity=".5"/>';
-    [[0,-5],[4.5,-2.5],[4.5,2.5],[0,5],[-4.5,2.5],[-4.5,-2.5],[0,0]].forEach(q=>p+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.9" fill="#f2d44a" stroke="#d9b72f" stroke-width=".6"/><circle cx="'+(q[0]-.8)+'" cy="'+(q[1]-.9)+'" r=".8" fill="#fff" opacity=".8"/>');
+  const fl=(cx,cy,s,r,petalColor)=>{let p='';for(let i=0;i<5;i++)p+='<ellipse cy="-15" rx="10.5" ry="15" transform="rotate('+i*72+')" fill="'+petalColor+'" stroke="#ffe6d4" stroke-width="1.6" stroke-dasharray=".8 1.4" stroke-linecap="round"/><ellipse cy="-17" rx="3" ry="8" transform="rotate('+i*72+')" fill="#fff1dc" opacity=".48"/>';
+    [[0,-5],[4.5,-2.5],[4.5,2.5],[0,5],[-4.5,2.5],[-4.5,-2.5],[0,0]].forEach(q=>p+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="2.9" fill="#f5cf55" stroke="#c99b31" stroke-width=".6"/><circle cx="'+(q[0]-.8)+'" cy="'+(q[1]-.9)+'" r=".8" fill="#fff" opacity=".8"/>');
     return '<g transform="translate('+cx+' '+cy+') scale('+s+') rotate('+r+')">'+p+'</g>'};
   // Chỉ thay phần cài phía sau: kẹp mỏ vịt kim loại bạc.
   // Các lớp lá, hoa xanh và nơ trắng phía trên được giữ nguyên.
@@ -562,7 +782,17 @@ $('again').addEventListener('click',async()=>{
   let bb='';[-70,-50,-30,30,50,70].forEach(a=>{bb+='<g transform="rotate('+a+' 100 86)"><path d="M100 86V30" stroke="#9db598"/>'+[[0,26],[-5,34],[5,40],[0,18]].map(q=>'<circle cx="'+(100+q[0])+'" cy="'+q[1]+'" r="3.6" fill="#fff" stroke="#eee8dc"/>').join('')+'</g>'});
   const lp='M100 106C74 82 38 90 46 116C52 130 86 120 100 108Z',lace='fill="url(#lc)" stroke="#e9e3d6" stroke-width="1.5"';
   const bow='<path d="M96 108L74 166L92 162L104 112Z" '+lace+'/><path d="M104 108L132 164L150 158L108 112Z" '+lace+'/><path d="'+lp+'" '+lace+'/><g transform="translate(200 0) scale(-1 1)"><path d="'+lp+'" '+lace+'/></g><circle cx="100" cy="106" r="9" fill="url(#pr)"/>';
-  m.innerHTML=L(-24,base)+L(-10,lv)+L(-4,bb)+L(8,fl(58,76,.8,-15)+fl(142,74,.8,20))+L(20,fl(100,56,1,8))+L(34,bow);
+  const flowerPalette=['#7b1835','#e5b83f','#ff70ad'];
+  window.refreshClipFlowers=()=>{
+    // Mỗi lần mở quà: luôn có ít nhất hai trong ba bông cùng màu.
+    const same=flowerPalette[Math.floor(Math.random()*flowerPalette.length)];
+    const other=flowerPalette.filter(c=>c!==same)[Math.floor(Math.random()*(flowerPalette.length-1))];
+    const colors=[same,same,same];
+    const differentIndex=Math.floor(Math.random()*3);
+    colors[differentIndex]=other;
+    m.innerHTML=L(-24,base)+L(-10,lv)+L(-4,bb)+L(8,fl(58,76,.8,-15,colors[0])+fl(142,74,.8,20,colors[1]))+L(20,fl(100,56,1,8,colors[2]))+L(34,bow);
+  };
+  window.refreshClipFlowers();
   let dx=0,dy=0,drag=false,lx=0,ly=0;
   box.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;box.setPointerCapture(e.pointerId)});
   box.addEventListener('pointermove',e=>{if(!drag)return;dy=Math.max(-70,Math.min(70,dy+(e.clientX-lx)*.8));dx=Math.max(-35,Math.min(35,dx-(e.clientY-ly)*.4));lx=e.clientX;ly=e.clientY});
