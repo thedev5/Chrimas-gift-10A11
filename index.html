@@ -1244,7 +1244,7 @@ setInterval(()=>{if(document.hidden||!idle())return;const n=performance.now()/10
     'Thái Nhựt','Hoàng Quân','Hoàng Quí','Mỹ Quyên','Như Quỳnh','Tấn Sang',
     'Minh Tâm','Ngọc Thái','Yến Thanh','Phước Thịnh','Minh Thư','Bảo Thy',
     'Cát Tiên','Phương Trúc','Hoàng Tuấn','Thanh Tùng','Diễm Tuyết','Minh Tuyết',
-    'Hiểu Văn','Tường Vy Nguyễn','Tường Vy Trần','Bảo Yến', 'Min Trường Hé'
+    'Hiểu Văn','Tường Vy Nguyễn','Tường Vy Trần','Bảo Yến', 'Min Trường Hé^^'
   ];
   const pickOf=a=>a[(Math.random()*a.length)|0];
   let bag=[],lastF=null,curF=null,drawing=false;
@@ -1258,11 +1258,12 @@ setInterval(()=>{if(document.hidden||!idle())return;const n=performance.now()/10
     // Quý nhân đặc biệt: chia đều cơ hội giữa bạn cùng lớp và người nổi tiếng/meme.
     const celebrityHelpers=[
       'Elon Musk','MrBeast','Cristiano Ronaldo','Lionel Messi','Drake',
-      'Snoop Dogg','The Rock','Kevin Hart','50 Cent','Taylor Swift',
+      'Snoop Dogg','The Rock','50 Cent','Taylor Swift',
       'Rihanna','Beyoncé','Justin Bieber','Jackie Chan','Gordon Ramsay',
-      'Steve Harvey','Mark Zuckerberg','Jeff Bezos','Bill Gates','Warren Buffett',
-      'LeBron James','Shaquille O’Neal','Ryan Reynolds','Rowan Atkinson (Mr. Bean)',
-      'Kim Kardashian','Kylian Mbappé','Neymar Jr.','Adele','Eminem','Tom Holland'
+      'Steve Harvey','Mark Zuckerberg','Jeff Bezos','Bill Gates',
+      'LeBron James','Ryan Reynolds','Rowan Atkinson (Mr. Bean)',
+      'Kylian Mbappé','Neymar Jr.','Adele','Eminem','Tom Holland',
+      'Anh Ba Ngọc Sơn','Obito','MCK','Mr.Đàm','Enzo'
     ];
     const helper=Math.random()<0.5?pickOf(ids).name:pickOf(celebrityHelpers);
     return{tag:f[0],txt:f[1],rare,stars:rare?5:3+((Math.random()*3)|0),helper,color:pickOf(COLORS)};
